@@ -1,0 +1,122 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Tag Item | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="tag-screen-container" id="tagScreenContainer" data-csrf="{{ csrf_token }}">
+    <div class="tag-intro text-center">
+        <h1 class="screen-title">Give your item some tags!</h1>
+        <p class="screen-subtitle">You can select presets, or add your own.</p>
+    </div>
+
+    <div id="ajax-error-slot">
+        {% if messages %}
+            <div class="error-box">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="item-showcase-box">
+        <img src="{{ item.image.url }}" alt="Your clothing item" class="cutout-preview-img">
+    </div>
+
+    <form method="POST" class="tag-form" id="tagItemForm" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="custom_tags_json" id="customTagsJson" value="{}">
+
+        <div class="preset-grid">
+            <div class="select-group full-span">
+                <label for="item_type" class="mini-pill-label">Type *</label>
+                <select id="item_type" name="item_type" class="pill-select">
+                    <option value="">Select type...</option>
+                    {% for t in presets.types %}
+                        <option value="{{ t }}">{{ t }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label for="color" class="mini-pill-label">Color</label>
+                <select id="color" name="color" class="pill-select">
+                    <option value="">Any / None</option>
+                    {% for c in presets.colors %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label for="texture" class="mini-pill-label">Texture</label>
+                <select id="texture" name="texture" class="pill-select">
+                    <option value="">Any / None</option>
+                    {% for tx in presets.textures %}
+                        <option value="{{ tx }}">{{ tx }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label for="silhouette" class="mini-pill-label">Silhouette</label>
+                <select id="silhouette" name="silhouette" class="pill-select">
+                    <option value="">Any / None</option>
+                    {% for s in presets.silhouettes %}
+                        <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label for="occasion" class="mini-pill-label">Occasion</label>
+                <select id="occasion" name="occasion" class="pill-select">
+                    <option value="">Any / None</option>
+                    {% for o in presets.occasions %}
+                        <option value="{{ o }}">{{ o }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="custom-tags-box">
+            <div class="custom-tags-header">
+                <span class="mini-pill-label">Custom Tags</span>
+                <button type="button" class="btn-edit-tags-panel" id="openEditTagsModalBtn">Edit Tags</button>
+            </div>
+            <div id="customTagsScrollBody" class="custom-tags-scroll-body"></div>
+        </div>
+
+        <div class="step-nav-row">
+            <a href="{% url 'add_item' %}" class="btn-back shadow-purple" aria-label="Back">&larr;</a>
+            <button type="submit" class="btn-arrow-next shadow-taupe" aria-label="Save to Closet">&rarr;</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="fullscreen-modal-backdrop" id="editTagsModal" style="display: none;">
+    <div class="edit-tags-modal-card">
+        <div class="edit-modal-top">
+            <h2 class="edit-modal-title">Edit Custom Tags</h2>
+            <button type="button" class="btn-modal-x" id="closeEditTagsModalBtn">&times;</button>
+        </div>
+
+        <div class="tag-popup-error" id="tagPopupError" style="display: none;"></div>
+
+        <div class="add-tag-single-row">
+            <input type="text" id="newCatNameInput" class="tag-popup-input" placeholder="Tag name (e.g. Season)">
+            <button type="button" class="btn-popup-add" id="saveNewCatBtn">Add Tag</button>
+        </div>
+
+        <div class="edit-tags-scroll-list" id="editTagsScrollList"></div>
+
+        <button type="button" class="btn-done-modal shadow-taupe" id="doneEditTagsModalBtn">Done</button>
+    </div>
+</div>
+
+{{ custom_schema|json_script:"custom-schema-data" }}
+<script src="{% static 'js/tag_picker.js' %}?v=3"></script>
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends 'main/app_base.html' %}
+{% load static %}
+
+{% block title %}Outfit Manager | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="outfit-manager-shell" id="outfitManagerShell" data-csrf="{{ csrf_token }}">
+    <!-- Upper Sub-Nav Bar with Corner Pixel Clouds -->
+    <div class="outfit-subnav-wrap">
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="" class="subnav-cloud-left" aria-hidden="true">
+        <div class="outfit-subnav-bar" role="tablist">
+            <button type="button" class="subnav-tab-btn is-active" data-subview="builderView">Builder</button>
+            <button type="button" class="subnav-tab-btn" data-subview="calendarView">Calendar</button>
+            <button type="button" class="subnav-tab-btn" data-subview="savedView" id="savedSubnavTab">Saved</button>
+        </div>
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="" class="subnav-cloud-right" aria-hidden="true">
+    </div>
+
+    <!-- SUBSECTION 1: BUILDER -->
+    <section id="builderView" class="outfit-subview">
+        <div class="builder-workspace-row">
+            <div class="builder-canvas-stage" id="outfitCanvasStage">
+                <p class="canvas-empty-hint" id="canvasEmptyHint">
+                    Tap or drag items below onto the canvas!
+                </p>
+            </div>
+
+            <aside class="selected-layers-panel">
+                <span class="layers-panel-label">Selected</span>
+                <div class="selected-layers-list" id="selectedLayersList"></div>
+            </aside>
+        </div>
+
+        <div class="builder-tray-box">
+            <div class="builder-cat-tabs">
+                <button type="button" class="builder-cat-btn is-active" data-cat="Top">Tops</button>
+                <button type="button" class="builder-cat-btn" data-cat="Bottom">Bottoms</button>
+                <button type="button" class="builder-cat-btn" data-cat="Shoes">Shoes</button>
+                <button type="button" class="builder-cat-btn" data-cat="Accessories">Accessories</button>
+            </div>
+            <div class="builder-items-shelf" id="builderItemsShelf"></div>
+        </div>
+
+        <div class="builder-bottom-actions">
+            <button type="button" class="btn-builder-randomize" id="openRandomizeBtn">Give me an outfit!</button>
+            <button type="button" class="btn-builder-save" id="openSaveOutfitBtn">Save</button>
+        </div>
+
+    </section>
+
+    <!-- SUBSECTION 2: WEEKLY CALENDAR -->
+    <section id="calendarView" class="outfit-subview" style="display: none;">
+        <div class="calendar-header-row">
+            <button type="button" class="btn-week-nav" id="prevWeekBtn">&larr;</button>
+            <span id="weekRangeLabel">This Week</span>
+            <button type="button" class="btn-week-nav" id="nextWeekBtn">&rarr;</button>
+        </div>
+
+        <div class="weekly-grid-board" id="weeklyGridBoard"></div>
+
+        <button type="button" class="btn-calendar-add-outfit" id="calendarAddOutfitBtn">+ Add Outfit</button>
+    </section>
+
+    <!-- SUBSECTION 3: SAVED OUTFITS -->
+    <section id="savedView" class="outfit-subview" style="display: none;">
+        <div class="saved-top-bar">
+            <span class="saved-count-label" id="savedCountLabel">0 saved outfits</span>
+        </div>
+
+        <div class="horizontal-cards-viewport" id="savedOutfitsViewport"></div>
+
+        <div class="cute-scrollbar-track" id="savedScrollTrack" style="display: none;">
+            <div class="cute-scrollbar-thumb" id="savedScrollThumb"></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block modals %}
+<!-- SAVE OUTFIT POPUP ("Give your outfit a name!") -->
+<div class="closet-modal-backdrop" id="saveOutfitModal" style="display: none;">
+    <div class="filter-drawer-card" style="max-width: 340px;">
+        <h2 class="edit-modal-title text-center">Give your outfit a name!</h2>
+        <div class="tag-popup-error" id="saveOutfitError" style="display: none;"></div>
+        <input type="text" id="outfitNameInput" class="tag-popup-input" placeholder="e.g. Cozy Coffee Date">
+        <div class="filter-drawer-footer">
+            <button type="button" class="btn-filter-reset" id="cancelSaveOutfitBtn">Cancel</button>
+            <button type="button" class="btn-filter-apply" id="confirmSaveOutfitBtn">Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- RANDOMIZE OUTFIT POPUP -->
+<div class="closet-modal-backdrop" id="randomizeOutfitModal" style="display: none;">
+    <div class="filter-drawer-card">
+        <div class="filter-drawer-header">
+            <h2>Give me an outfit!</h2>
+            <button type="button" class="btn-close-x" id="closeRandomizeBtn">&times;</button>
+        </div>
+        <p class="manage-helper-text">Optional: pick tags to guide your random outfit, or leave blank for anything!</p>
+
+        <div class="filter-scroll-body">
+            <div class="filter-group">
+                <span class="mini-pill-label">Color</span>
+                <div class="chips-wrap" id="randColorChips"></div>
+            </div>
+            <div class="filter-group">
+                <span class="mini-pill-label">Occasion</span>
+                <div class="chips-wrap" id="randOccasionChips"></div>
+            </div>
+            <div class="filter-group">
+                <span class="mini-pill-label">Silhouette</span>
+                <div class="chips-wrap" id="randSilhouetteChips"></div>
+            </div>
+        </div>
+
+        <div class="filter-drawer-footer">
+            <button type="button" class="btn-filter-reset" id="clearRandTagsBtn">Clear</button>
+            <button type="button" class="btn-filter-apply" id="runRandomizeBtn">Randomize!</button>
+        </div>
+    </div>
+</div>
+
+<!-- SAVED OUTFIT DETAIL MODAL -->
+<div class="closet-modal-backdrop" id="savedDetailModal" style="display: none;">
+    <div class="carousel-modal-card">
+        <div class="carousel-modal-top">
+            <button type="button" class="btn-modal-close" id="closeSavedDetailBtn">&larr; Back</button>
+            <span class="carousel-counter" id="savedDetailTitle">Outfit</span>
+            <button type="button" class="btn-fav-heart" id="savedDetailStarBtn">&#9734;</button>
+        </div>
+
+        <div class="carousel-img-box" id="savedDetailPreviewBox" style="position: relative; margin: 0 auto;"></div>
+        <div class="carousel-tags-wrap" id="savedDetailTagsWrap"></div>
+
+        <div class="carousel-footer">
+            <button type="button" class="btn-delete-item" id="deleteSavedOutfitBtn">Delete Outfit</button>
+        </div>
+    </div>
+</div>
+
+<!-- CALENDAR OUTFIT PICKER MODAL -->
+<div class="closet-modal-backdrop" id="calendarPickerModal" style="display: none;">
+    <div class="filter-drawer-card">
+        <div class="filter-drawer-header">
+            <h2 id="pickerModalTitle">Pick Saved Outfit</h2>
+            <button type="button" class="btn-close-x" id="closeCalendarPickerBtn">&times;</button>
+        </div>
+
+        <div class="filter-group" id="pickerDaySelectRow">
+            <span class="mini-pill-label">Day of Week</span>
+            <select id="pickerDaySelect" class="pill-select">
+                <option value="0">Monday</option>
+                <option value="1">Tuesday</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6">Sunday</option>
+            </select>
+        </div>
+
+        <div class="picker-outfit-list" id="pickerOutfitList"></div>
+
+        <button type="button" class="btn-delete-item" id="clearDayPlanBtn" style="align-self: center;">Clear Day</button>
+    </div>
+</div>
+
+{{ items_data|json_script:"om-items-data" }}
+{{ outfits_data|json_script:"om-outfits-data" }}
+{{ presets|json_script:"om-presets-data" }}
+{{ current_monday|json_script:"om-current-monday" }}
+{{ plans_map|json_script:"om-plans-map" }}
+<script src="{% static 'js/outfit_manager.js' %}?v=2"></script>
+{% endblock %}

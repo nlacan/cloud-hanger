@@ -1,0 +1,38 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Sign in | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h1 class="screen-title">Sign in</h1>
+
+    <div id="ajax-error-slot">
+        {% if messages %}
+            <div class="error-box">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="auth-form ajax-auth-form" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="identifier" class="pill-label">E-mail / Username</label>
+            <input type="text" id="identifier" name="identifier" class="pill-input" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="pill-label">Password</label>
+            <input type="password" id="password" name="password" class="pill-input" required>
+        </div>
+
+        <div class="auth-actions">
+            <a href="{% url 'home' %}" class="btn-back shadow-purple" aria-label="Back">&larr;</a>
+            <button type="submit" class="btn-cream shadow-taupe btn-submit">Login</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

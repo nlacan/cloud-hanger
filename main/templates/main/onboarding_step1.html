@@ -1,0 +1,225 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Create Profile | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="onboarding-container">
+    <h1 class="screen-title text-center">Let's create your profile!</h1>
+
+    <div id="ajax-error-slot">
+        {% if messages %}
+            <div class="error-box">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="onboarding-form ajax-auth-form" id="onboardingStep1Form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="cropped_avatar" id="croppedAvatarInput">
+
+        <!-- Circular Avatar Frame & Interactive Editor -->
+        <div class="avatar-section">
+            <div class="avatar-circle" id="avatarCircle" title="Tap Edit Icon to adjust">
+                <!-- Default Grey Silhouette Icon -->
+                <svg id="defaultAvatarIcon" class="default-avatar-svg" viewBox="0 0 24 24" fill="currentColor" {% if profile.profile_pic %}style="display: none;"{% endif %}>
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+
+                <!-- Uploaded Image Preview -->
+                <img
+                    id="avatarPreviewImg"
+                    class="avatar-preview-img"
+                    alt="Profile preview"
+                    {% if profile.profile_pic %}
+                        src="{{ profile.profile_pic.url }}"
+                        style="display: block;"
+                    {% else %}
+                        style="display: none;"
+                    {% endif %}
+                >
+            </div>
+
+            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+
+            <!-- State A: Edit Icon Button -->
+            <button type="button" class="btn-small-pill shadow-purple" id="editIconBtn">
+                Edit Icon
+            </button>
+
+            <!-- State B: Zoom Slider + Confirm Check Button (Hidden by default) -->
+            <div class="avatar-edit-controls" id="avatarEditControls" style="display: none;">
+                <button type="button" class="btn-reupload-mini" id="chooseNewPhotoBtn" title="Choose another photo">
+                    +
+                </button>
+                <input type="range" id="avatarZoomSlider" min="1" max="2.8" step="0.05" value="1" aria-label="Zoom">
+                <button type="button" class="btn-check-mini" id="confirmEditBtn" aria-label="Confirm photo adjustment">
+                    &#10003;
+                </button>
+            </div>
+        </div>
+
+        <!-- Inline Input + Arrow Submit Button -->
+        <div class="inline-input-row">
+            <input
+                type="text"
+                id="display_name"
+                name="display_name"
+                class="pill-input text-center"
+                placeholder="Enter a display name!"
+                data-label="Display Name"
+                aria-label="Enter a display name!"
+                required
+            >
+            <button type="submit" class="btn-arrow-next shadow-taupe" aria-label="Continue">
+                &rarr;
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    (function () {
+        const fileInput = document.getElementById('avatarFileInput');
+        const editIconBtn = document.getElementById('editIconBtn');
+        const chooseNewPhotoBtn = document.getElementById('chooseNewPhotoBtn');
+        const editControls = document.getElementById('avatarEditControls');
+        const confirmEditBtn = document.getElementById('confirmEditBtn');
+        const avatarCircle = document.getElementById('avatarCircle');
+        const previewImg = document.getElementById('avatarPreviewImg');
+        const defaultIcon = document.getElementById('defaultAvatarIcon');
+        const zoomSlider = document.getElementById('avatarZoomSlider');
+        const croppedInput = document.getElementById('croppedAvatarInput');
+
+        let imgLoaded = previewImg.style.display !== 'none';
+        let isEditing = false;
+        let scale = 1;
+        let posX = 0;
+        let posY = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+
+        function enterEditMode() {
+            isEditing = true;
+            avatarCircle.classList.add('is-editing');
+            editIconBtn.style.display = 'none';
+            editControls.style.display = 'flex';
+        }
+
+        function exitEditMode() {
+            isEditing = false;
+            isDragging = false;
+            avatarCircle.classList.remove('is-editing');
+            editControls.style.display = 'none';
+            editIconBtn.style.display = 'inline-block';
+            renderCroppedCanvas();
+        }
+
+        editIconBtn.addEventListener('click', () => {
+            if (!imgLoaded) {
+                fileInput.click();
+            } else {
+                enterEditMode();
+            }
+        });
+
+        chooseNewPhotoBtn.addEventListener('click', () => fileInput.click());
+        confirmEditBtn.addEventListener('click', exitEditMode);
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                previewImg.onload = () => {
+                    imgLoaded = true;
+                    scale = 1;
+                    posX = 0;
+                    posY = 0;
+                    zoomSlider.value = 1;
+                    defaultIcon.style.display = 'none';
+                    previewImg.style.display = 'block';
+                    updateTransform();
+                    enterEditMode();
+                    renderCroppedCanvas();
+                };
+                previewImg.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function updateTransform() {
+            previewImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+        }
+
+        function startDrag(clientX, clientY) {
+            if (!imgLoaded || !isEditing) return;
+            isDragging = true;
+            startX = clientX - posX;
+            startY = clientY - posY;
+        }
+
+        function onDrag(clientX, clientY) {
+            if (!isDragging || !isEditing) return;
+            posX = clientX - startX;
+            posY = clientY - startY;
+            updateTransform();
+        }
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            renderCroppedCanvas();
+        }
+
+        avatarCircle.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => onDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        avatarCircle.addEventListener('touchstart', (e) => {
+            const t = e.touches[0];
+            startDrag(t.clientX, t.clientY);
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const t = e.touches[0];
+            onDrag(t.clientX, t.clientY);
+        }, { passive: true });
+        window.addEventListener('touchend', endDrag);
+
+        zoomSlider.addEventListener('input', () => {
+            scale = parseFloat(zoomSlider.value);
+            updateTransform();
+            renderCroppedCanvas();
+        });
+
+        function renderCroppedCanvas() {
+            if (!imgLoaded) return;
+            const size = 300;
+            const circleSize = avatarCircle.offsetWidth || 148;
+            const ratio = size / circleSize;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            const nw = previewImg.naturalWidth;
+            const nh = previewImg.naturalHeight;
+            const baseScale = Math.max(circleSize / nw, circleSize / nh);
+            const drawW = nw * baseScale * scale * ratio;
+            const drawH = nh * baseScale * scale * ratio;
+            const drawX = (size - drawW) / 2 + posX * ratio;
+            const drawY = (size - drawH) / 2 + posY * ratio;
+
+            ctx.drawImage(previewImg, drawX, drawY, drawW, drawH);
+            croppedInput.value = canvas.toDataURL('image/png');
+        }
+    })();
+</script>
+{% endblock %}

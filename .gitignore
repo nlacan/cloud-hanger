@@ -1,0 +1,19 @@
+# Python & Virtual Environment
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Django Local Database & Uploaded Media
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# macOS & IDE Files
+.DS_Store
+.vscode/
+.idea/
+*.swp

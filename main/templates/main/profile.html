@@ -1,0 +1,183 @@
+{% extends 'main/app_base.html' %}
+{% load static %}
+
+{% block title %}Profile | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="profile-shell">
+    <!-- User Banner Card -->
+    <div class="profile-banner-wrap">
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="" class="profile-cloud-top-right" aria-hidden="true">
+
+        <div class="profile-banner-card">
+            <div class="profile-avatar-ring">
+                {% if profile.profile_pic %}
+                    <img src="{{ profile.profile_pic.url }}" alt="{{ profile.display_name }}">
+                {% else %}
+                    <img src="{% static 'images/CloudHangerIcon.png' %}" alt="Default Avatar" style="width: 65%; height: 65%; object-fit: contain;">
+                {% endif %}
+            </div>
+
+            <div class="profile-user-info">
+                <h1 class="profile-display-name">{{ profile.display_name|default:request.user.username }}</h1>
+                <span class="profile-username-handle">@{{ request.user.username }}</span>
+            </div>
+        </div>
+
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="" class="profile-cloud-bottom-left" aria-hidden="true">
+    </div>
+
+    <!-- 3 Pressable Cream Cards -->
+    <div class="profile-cards-stack">
+        <button type="button" class="profile-action-card" data-modal-key="achievements" data-modal-title="Achievements">
+            <span>Achievements</span>
+            <div class="profile-card-icon-box">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                </svg>
+            </div>
+        </button>
+
+        <button type="button" class="profile-action-card" data-modal-key="stats" data-modal-title="Wardrobe Stats">
+            <span>Wardrobe Stats</span>
+            <div class="profile-card-icon-box">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/>
+                </svg>
+            </div>
+        </button>
+
+        <button type="button" class="profile-action-card" data-modal-key="settings" data-modal-title="Account Settings">
+            <span>Account Settings</span>
+            <div class="profile-card-icon-box">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                </svg>
+            </div>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="closet-modal-backdrop" id="profileSectionModal" style="display: none;">
+    <div class="filter-drawer-card" style="max-width: 355px;">
+        <div class="filter-drawer-header">
+            <h2 id="profileModalTitle">Section</h2>
+            <button type="button" class="btn-close-x" id="closeProfileModalBtn">&times;</button>
+        </div>
+
+        <!-- Default Static Body ("In progress!") -->
+        <div class="profile-popup-body" id="profileDefaultBody">
+            <p>In progress!</p>
+        </div>
+
+        <!-- Mock Analytics Body for Wardrobe Stats (FR-11) -->
+        <div class="analytics-scroll-stack" id="profileAnalyticsBody" style="display: none;">
+            <!-- 1. Color Analysis Pie Chart -->
+            <div class="analytics-card">
+                <h3 class="analytics-card-title">Color Analysis</h3>
+                <div class="color-pie-row">
+                    <div class="mock-pie-chart" aria-label="Color palette pie chart"></div>
+                    <div class="pie-legend-list">
+                        <div class="pie-legend-item"><span class="legend-swatch" style="background:#22223B;"></span><span>Black (35%)</span></div>
+                        <div class="pie-legend-item"><span class="legend-swatch" style="background:#E6CCB2;"></span><span>Cream (25%)</span></div>
+                        <div class="pie-legend-item"><span class="legend-swatch" style="background:#6C8EAD;"></span><span>Blue (20%)</span></div>
+                        <div class="pie-legend-item"><span class="legend-swatch" style="background:#D98A9C;"></span><span>Pink (20%)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. This Month's Frequently Worn Items -->
+            <div class="analytics-card">
+                <h3 class="analytics-card-title">This Month's Frequently Worn Items</h3>
+                <div class="freq-worn-row">
+                    <div class="freq-worn-slot">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 3l5 3-2 4-3-1v12H8V9l-3 1-2-4 5-3c1 2 7 2 8 0z"/>
+                        </svg>
+                        <span class="freq-wear-pill">12x worn</span>
+                    </div>
+                    <div class="freq-worn-slot">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 3h12l1 18h-5l-2-10-2 10H5L6 3z"/>
+                        </svg>
+                        <span class="freq-wear-pill">9x worn</span>
+                    </div>
+                    <div class="freq-worn-slot">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 16c0-2 2-4 5-4h4l3-4 4 2v6c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2z"/>
+                        </svg>
+                        <span class="freq-wear-pill">7x worn</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Tags Breakdown Bar Graph -->
+            <div class="analytics-card">
+                <h3 class="analytics-card-title">Tags Breakdown</h3>
+                <div class="bar-graph-list">
+                    <div class="bar-graph-row">
+                        <span class="bar-label">Casual</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+                        <span class="bar-count">14</span>
+                    </div>
+                    <div class="bar-graph-row">
+                        <span class="bar-label">Comfy</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+                        <span class="bar-count">10</span>
+                    </div>
+                    <div class="bar-graph-row">
+                        <span class="bar-label">Summer</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 50%;"></div></div>
+                        <span class="bar-count">8</span>
+                    </div>
+                    <div class="bar-graph-row">
+                        <span class="bar-label">Formal</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 30%;"></div></div>
+                        <span class="bar-count">4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-filter-apply" id="doneProfileModalBtn">Close</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    const modal = document.getElementById('profileSectionModal');
+    const titleEl = document.getElementById('profileModalTitle');
+    const defaultBody = document.getElementById('profileDefaultBody');
+    const analyticsBody = document.getElementById('profileAnalyticsBody');
+
+    document.querySelectorAll('.profile-action-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const key = btn.dataset.modalKey;
+            titleEl.textContent = btn.dataset.modalTitle || 'Profile';
+
+            if (key === 'stats') {
+                defaultBody.style.display = 'none';
+                analyticsBody.style.display = 'flex';
+            } else {
+                analyticsBody.style.display = 'none';
+                defaultBody.style.display = 'flex';
+            }
+
+            modal.style.display = 'flex';
+        });
+    });
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    document.getElementById('closeProfileModalBtn').addEventListener('click', closeModal);
+    document.getElementById('doneProfileModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Add Item | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="onboarding-container">
+    <h1 class="screen-title text-center">Add a new item!</h1>
+
+    <div id="ajax-error-slot">
+        {% if messages %}
+            <div class="error-box">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="onboarding-form ajax-auth-form" id="addItemForm" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="processed_image_data" id="processedImageData">
+
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
+        <input type="file" id="libraryInput" accept="image/*" style="display: none;">
+
+        <div class="item-preview-box" id="itemPreviewBox" style="display: none;">
+            <div class="bg-loader" id="bgLoader" style="display: none;">
+                <span class="loader-dot"></span>
+                <p>Removing background...</p>
+            </div>
+            <img id="cutoutPreviewImg" class="cutout-preview-img" alt="Clothing item cutout" style="display: none;">
+        </div>
+
+        <div class="photo-action-group">
+            <button type="button" class="btn-cream shadow-taupe btn-photo-choice" id="takePhotoBtn">
+                Take a photo
+            </button>
+            <button type="button" class="btn-cream shadow-purple btn-photo-choice" id="selectLibraryBtn">
+                Select From Library
+            </button>
+        </div>
+
+        <div class="step-nav-row">
+            <a href="{% url 'closet' %}" class="btn-back shadow-purple" aria-label="Back to Closet">&larr;</a>
+            <button type="submit" class="btn-arrow-next shadow-taupe" aria-label="Continue">&rarr;</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    (function () {
+        const takePhotoBtn = document.getElementById('takePhotoBtn');
+        const selectLibraryBtn = document.getElementById('selectLibraryBtn');
+        const cameraInput = document.getElementById('cameraInput');
+        const libraryInput = document.getElementById('libraryInput');
+
+        const previewBox = document.getElementById('itemPreviewBox');
+        const bgLoader = document.getElementById('bgLoader');
+        const cutoutImg = document.getElementById('cutoutPreviewImg');
+        const processedInput = document.getElementById('processedImageData');
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        takePhotoBtn.addEventListener('click', () => cameraInput.click());
+        selectLibraryBtn.addEventListener('click', () => libraryInput.click());
+
+        function showError(msg) {
+            const errorSlot = document.getElementById('ajax-error-slot');
+            if (errorSlot) errorSlot.innerHTML = `<div class="error-box"><p>${msg}</p></div>`;
+        }
+
+        async function handleFileUpload(file) {
+            if (!file) return;
+            const errorSlot = document.getElementById('ajax-error-slot');
+            if (errorSlot) errorSlot.innerHTML = '';
+
+            previewBox.style.display = 'flex';
+            cutoutImg.style.display = 'none';
+            bgLoader.style.display = 'flex';
+            processedInput.value = '';
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const res = await fetch("{% url 'remove_bg_api' %}", {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': csrfToken },
+                    body: formData
+                });
+                const data = await res.json();
+                bgLoader.style.display = 'none';
+
+                if (data.processed_image) {
+                    cutoutImg.src = data.processed_image;
+                    cutoutImg.style.display = 'block';
+                    processedInput.value = data.processed_image;
+                } else {
+                    previewBox.style.display = 'none';
+                    showError(data.error || 'Could not remove background.');
+                }
+            } catch (err) {
+                bgLoader.style.display = 'none';
+                previewBox.style.display = 'none';
+                showError('Upload failed. Please try again.');
+            }
+        }
+
+        cameraInput.addEventListener('change', (e) => handleFileUpload(e.target.files[0]));
+        libraryInput.addEventListener('change', (e) => handleFileUpload(e.target.files[0]));
+    })();
+</script>
+{% endblock %}

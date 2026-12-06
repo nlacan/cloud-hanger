@@ -1,0 +1,22 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Welcome | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="welcome-container">
+    <div class="brand-header">
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="CloudHanger Logo" class="pixel-logo">
+        <h1 class="brand-title">CloudHanger</h1>
+    </div>
+
+    <div class="welcome-actions">
+        <a href="{% url 'login' %}" class="btn-cream shadow-taupe">
+            Login with<br>existing user
+        </a>
+        <a href="{% url 'register' %}" class="btn-cream shadow-purple">
+            Register a<br>new account
+        </a>
+    </div>
+</div>
+{% endblock %}

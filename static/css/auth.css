@@ -1,0 +1,657 @@
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    text-align: center;
+}
+
+.brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pixel-logo {
+    width: 195px;
+    height: auto;
+    image-rendering: pixelated;
+    margin-bottom: 10px;
+    animation: floatCloud 3.5s ease-in-out infinite;
+}
+
+.brand-title {
+    font-family: 'Minecraft', monospace;
+    font-weight: normal;
+    font-size: 2.2rem;
+    color: var(--cream);
+    text-shadow: 3px 3px 0px var(--darkest-purple);
+    letter-spacing: 1px;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 245px;
+}
+
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.onboarding-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+}
+
+.onboarding-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-circle {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    background-color: var(--dusty-mauve);
+    border: 4px solid var(--darkest-purple);
+    box-shadow: 0 7px 0 var(--darkest-purple);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: none;
+    transition: border-color 0.2s ease;
+}
+
+.avatar-circle.is-editing {
+    cursor: grab;
+    border-color: var(--cream);
+}
+
+.avatar-circle.is-editing:active {
+    cursor: grabbing;
+}
+
+.default-avatar-svg {
+    width: 84px;
+    height: 84px;
+    color: var(--mid-purple);
+    opacity: 0.75;
+}
+
+.avatar-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transform-origin: center center;
+}
+
+.avatar-edit-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--darkest-purple);
+    padding: 6px 10px;
+    border-radius: 22px;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+    animation: errorPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.avatar-edit-controls input[type="range"] {
+    width: 105px;
+    accent-color: var(--warm-taupe);
+    cursor: pointer;
+}
+
+.btn-reupload-mini,
+.btn-check-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-reupload-mini {
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+}
+
+.btn-check-mini {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    font-weight: bold;
+}
+
+.inline-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.inline-input-row .pill-input {
+    flex: 1;
+    height: 46px;
+}
+
+.btn-arrow-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 46px;
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    border: none;
+    cursor: pointer;
+    font-family: 'Minecraft', monospace;
+    font-size: 1.3rem;
+    border-radius: 23px;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.item-preview-box {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+    border-radius: 22px;
+    background-color: var(--dusty-mauve);
+    background-image: 
+        linear-gradient(45deg, rgba(34, 34, 59, 0.22) 25%, transparent 25%), 
+        linear-gradient(-45deg, rgba(34, 34, 59, 0.22) 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, rgba(34, 34, 59, 0.22) 75%), 
+        linear-gradient(-45deg, transparent 75%, rgba(34, 34, 59, 0.22) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    border: 4px solid var(--darkest-purple);
+    box-shadow: 0 7px 0 var(--darkest-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+    animation: errorPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.cutout-preview-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 0 rgba(34, 34, 59, 0.45));
+}
+
+.bg-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--cream);
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.loader-dot {
+    width: 18px;
+    height: 18px;
+    background-color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    animation: floatCloud 0.8s ease-in-out infinite;
+}
+
+.photo-action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 245px;
+    margin: 0 auto;
+}
+
+.btn-photo-choice {
+    padding: 13px 20px;
+    font-size: 0.9rem;
+}
+
+.step-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.tag-screen-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    gap: 6px;
+    overflow: hidden;
+    padding: 0 0 8px;
+}
+
+.tag-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.tag-intro .screen-title {
+    font-size: 1.35rem;
+    line-height: 1.15;
+}
+
+.screen-subtitle {
+    color: var(--cream);
+    opacity: 0.85;
+    font-size: 0.74rem;
+    line-height: 1.2;
+}
+
+.item-showcase-box {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto;
+    border-radius: 16px;
+    background-color: var(--dusty-mauve);
+    background-image: 
+        linear-gradient(45deg, rgba(34, 34, 59, 0.2) 25%, transparent 25%), 
+        linear-gradient(-45deg, rgba(34, 34, 59, 0.2) 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, rgba(34, 34, 59, 0.2) 75%), 
+        linear-gradient(-45deg, transparent 75%, rgba(34, 34, 59, 0.2) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    border: 3px solid var(--darkest-purple);
+    box-shadow: 0 4px 0 var(--darkest-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    flex-shrink: 0;
+}
+
+.item-showcase-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 0 rgba(34, 34, 59, 0.45));
+}
+
+.tag-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+}
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    flex-shrink: 0;
+}
+
+.select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.select-group.full-span {
+    grid-column: 1 / -1;
+}
+
+.pill-select {
+    width: 100%;
+    height: 32px;
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 0 8px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.pill-select:focus {
+    border-color: var(--cream);
+}
+
+.custom-tags-box {
+    flex: 1;
+    min-height: 82px;
+    max-height: 120px;
+    background-color: rgba(34, 34, 59, 0.55);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 14px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.custom-tags-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.btn-edit-tags-panel {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--darkest-purple);
+}
+
+.custom-tags-scroll-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding-right: 2px;
+}
+
+.empty-tags-centered {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+    opacity: 0.75;
+    font-size: 0.75rem;
+}
+
+.custom-dropdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+}
+
+.fullscreen-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(22, 22, 38, 0.82);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+.edit-tags-modal-card {
+    width: 100%;
+    max-width: 365px;
+    max-height: 78dvh;
+    background-color: var(--mid-purple);
+    border: 4px solid var(--darkest-purple);
+    border-radius: 24px;
+    box-shadow: 0 10px 0 var(--darkest-purple), 0 18px 36px rgba(0, 0, 0, 0.55);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: errorPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.edit-modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.edit-modal-title {
+    font-family: 'Minecraft', monospace;
+    font-weight: normal;
+    font-size: 1.15rem;
+    color: var(--cream);
+    text-shadow: 2px 2px 0 var(--darkest-purple);
+}
+
+.btn-modal-x {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.tag-popup-error {
+    background-color: var(--warm-taupe);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    text-align: center;
+}
+
+.add-tag-single-row {
+    display: flex;
+    gap: 8px;
+}
+
+.tag-popup-input {
+    flex: 1;
+    height: 36px;
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 0 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.tag-popup-input::placeholder {
+    color: var(--mid-purple);
+    opacity: 0.75;
+}
+
+.btn-popup-add {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--darkest-purple);
+    white-space: nowrap;
+}
+
+.edit-tags-scroll-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 2px;
+}
+
+.edit-cat-card {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--darkest-purple);
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.edit-cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.edit-cat-name {
+    font-size: 0.85rem;
+    color: var(--darkest-purple);
+}
+
+.edit-cat-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-add-opt-mini {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    border: none;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.btn-del-cat-mini {
+    background-color: #f8d7da;
+    color: #9e2a2b;
+    border: 1px solid #9e2a2b;
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.inline-opt-adder {
+    display: flex;
+    gap: 6px;
+}
+
+.inline-opt-input {
+    flex: 1;
+    height: 30px;
+    background-color: #ffffff;
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 8px;
+    padding: 0 8px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.75rem;
+    outline: none;
+}
+
+.btn-inline-opt-save {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    border: none;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.edit-opts-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.edit-opt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #ffffff;
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.74rem;
+}
+
+.edit-opt-pill button {
+    background: transparent;
+    border: none;
+    color: #9e2a2b;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0 2px;
+}
+
+.btn-done-modal {
+    width: 100%;
+    height: 40px;
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 20px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.88rem;
+    cursor: pointer;
+}

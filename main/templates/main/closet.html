@@ -1,0 +1,204 @@
+{% extends 'main/app_base.html' %}
+{% load static %}
+
+{% block title %}My Closet | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="closet-shell" id="closetShell" data-csrf="{{ csrf_token }}">
+    <header class="closet-header">
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="CloudHanger" class="closet-cloud-icon">
+
+        <div class="closet-header-right">
+            <h1 class="welcome-user-title">
+                Welcome Back,<br>
+                <span class="user-display-name">{{ profile.display_name|default:request.user.username }}</span>
+            </h1>
+
+            <div class="closet-header-actions">
+                <a href="{% url 'add_item' %}" class="btn-dark-pill">Add Item</a>
+                <button type="button" class="btn-dark-pill" id="openSorterBtn">Sorter</button>
+                <button type="button" class="btn-dark-pill btn-filter-icon" id="openFilterBtn" aria-label="Filter items">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                        <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/>
+                    </svg>
+                    <span class="filter-badge" id="filterCountBadge" style="display: none;">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="active-filter-strip" id="activeFilterStrip" style="display: none;">
+        <span id="activeFilterLabel">Filtered</span>
+        <button type="button" id="clearFiltersQuickBtn" class="btn-clear-mini">Clear &times;</button>
+    </div>
+
+    <section id="categoryOverviewSection" class="closet-stage">
+        <div class="horizontal-cards-viewport" id="cardsViewport">
+            <div class="cards-page">
+                <div class="category-card" data-category="Top">
+                    <div class="mini-grid-3x3" id="grid-Top"></div>
+                    <div class="category-pill-label">Tops</div>
+                </div>
+
+                <div class="category-card" data-category="Bottom">
+                    <div class="mini-grid-3x3" id="grid-Bottom"></div>
+                    <div class="category-pill-label">Bottoms</div>
+                </div>
+
+                <div class="category-card" data-category="Shoes">
+                    <div class="mini-grid-3x3" id="grid-Shoes"></div>
+                    <div class="category-pill-label">Shoes</div>
+                </div>
+
+                <div class="category-card" data-category="Accessories">
+                    <div class="mini-grid-3x3" id="grid-Accessories"></div>
+                    <div class="category-pill-label">Accessories</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cute-scrollbar-track" id="overviewScrollTrack" style="display: none;">
+            <div class="cute-scrollbar-thumb" id="overviewScrollThumb"></div>
+        </div>
+    </section>
+
+    <section id="zoomedCategorySection" class="closet-stage" style="display: none;">
+        <div class="zoomed-top-bar">
+            <button type="button" class="btn-mini-back shadow-purple" id="exitZoomBtn">&larr; Back</button>
+            <div class="zoomed-cat-title" id="zoomedCategoryTitle">Tops</div>
+            <span class="zoomed-count" id="zoomedItemCount">0 items</span>
+        </div>
+
+        <div class="zoomed-card-frame">
+            <div class="zoomed-pages-viewport" id="zoomedViewport"></div>
+        </div>
+
+        <div class="cute-scrollbar-track" id="zoomScrollTrack" style="display: none;">
+            <div class="cute-scrollbar-thumb" id="zoomScrollThumb"></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="closet-modal-backdrop" id="itemCarouselModal" style="display: none;">
+    <div class="carousel-modal-card">
+        <div class="carousel-modal-top">
+            <button type="button" class="btn-modal-close" id="closeCarouselBtn">&larr; Back</button>
+            <span class="carousel-counter" id="carouselCounter">1 / 1</span>
+            <button type="button" class="btn-fav-heart" id="carouselFavBtn" aria-label="Favorite">&#9825;</button>
+        </div>
+
+        <div class="item-carousel-track" id="itemCarouselTrack"></div>
+
+        <div class="carousel-footer">
+            <span class="worn-logged-pill" id="wornLoggedStatus" style="display: none;">&#10003; Logged as worn today!</span>
+            <div class="cute-scrollbar-track small-track" style="display: none;">
+                <div class="cute-scrollbar-thumb" id="carouselScrollThumb"></div>
+            </div>
+            <div class="carousel-action-row">
+                <button type="button" class="btn-log-worn" id="carouselLogWornBtn">Log Worn</button>
+                <a href="#" class="btn-edit-item-tags" id="carouselEditTagsLink">Edit Tags</a>
+                <button type="button" class="btn-delete-item" id="carouselDeleteBtn">Remove Item</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="closet-modal-backdrop" id="filterDrawerModal" style="display: none;">
+    <div class="filter-drawer-card">
+        <div class="filter-drawer-header">
+            <h2 id="drawerModalTitle">Filter Closet</h2>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" class="btn-manage-toggle" id="toggleManageTagsBtn">Manage Tags</button>
+                <button type="button" class="btn-close-x" id="closeFilterBtn">&times;</button>
+            </div>
+        </div>
+
+        <div class="filter-scroll-body" id="filterTabBody">
+            <div class="filter-group">
+                <span class="mini-pill-label">Quick Filter</span>
+                <div class="chips-wrap">
+                    <button type="button" class="tag-chip" id="filterFavChip">&#9829; Favorites Only</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <span class="mini-pill-label">Color</span>
+                <div class="chips-wrap" id="filterColorChips"></div>
+            </div>
+
+            <div class="filter-group">
+                <span class="mini-pill-label">Texture</span>
+                <div class="chips-wrap" id="filterTextureChips"></div>
+            </div>
+
+            <div class="filter-group">
+                <span class="mini-pill-label">Silhouette</span>
+                <div class="chips-wrap" id="filterSilhouetteChips"></div>
+            </div>
+
+            <div class="filter-group">
+                <span class="mini-pill-label">Occasion</span>
+                <div class="chips-wrap" id="filterOccasionChips"></div>
+            </div>
+
+            <div class="filter-group" id="filterCustomSection" style="display: none;">
+                <span class="mini-pill-label">Your Custom Tags</span>
+                <div id="filterCustomGroups" class="custom-cat-list"></div>
+            </div>
+        </div>
+
+        <div class="filter-scroll-body" id="manageTagsTabBody" style="display: none;">
+            <p class="manage-helper-text">Rename or delete your custom tags and options below.</p>
+
+            <div class="in-app-action-box" id="inAppTagActionBox" style="display: none;">
+                <p class="in-app-action-title" id="inAppActionTitle">Rename tag</p>
+                <input type="text" id="inAppRenameInput" class="in-app-rename-input" placeholder="Enter new name...">
+                <div class="in-app-action-btns">
+                    <button type="button" class="btn-inapp-cancel" id="inAppCancelBtn">Cancel</button>
+                    <button type="button" class="btn-inapp-confirm" id="inAppConfirmBtn">Save</button>
+                </div>
+            </div>
+
+            <div id="manageCustomTagsList" class="manage-tags-list"></div>
+        </div>
+
+        <div class="filter-drawer-footer" id="filterDrawerFooter">
+            <button type="button" class="btn-filter-reset shadow-purple" id="resetFiltersBtn">Reset</button>
+            <button type="button" class="btn-filter-apply shadow-taupe" id="applyFiltersBtn">Apply Filters</button>
+        </div>
+    </div>
+</div>
+
+<!-- STATIC CLOSET SORTER POPUP (FR-10: Swipe Left Donate / Swipe Right Keep) -->
+<div class="closet-modal-backdrop" id="closetSorterModal" style="display: none;">
+    <div class="filter-drawer-card" style="max-width: 345px;">
+        <div class="filter-drawer-header">
+            <h2>Closet Sorter</h2>
+            <button type="button" class="btn-close-x" id="closeSorterBtn">&times;</button>
+        </div>
+
+        <p class="manage-helper-text">Swipe left to donate, or swipe right to keep!</p>
+
+        <div class="sorter-mock-card" id="sorterMockCard">
+            <span class="sorter-swipe-badge" id="sorterActionBadge">Ready to Sort</span>
+            <svg viewBox="0 0 24 24" width="76" height="76" fill="currentColor">
+                <path d="M16 3l5 3-2 4-3-1v12H8V9l-3 1-2-4 5-3c1 2 7 2 8 0z"/>
+            </svg>
+            <span class="sorter-item-caption">Sample Closet Top</span>
+        </div>
+
+        <div class="sorter-controls-row">
+            <button type="button" class="btn-sorter-donate" id="sorterLeftBtn">&larr; Donate</button>
+            <button type="button" class="btn-sorter-keep" id="sorterRightBtn">Keep &rarr;</button>
+        </div>
+    </div>
+</div>
+
+{{ items_data|json_script:"closet-items-data" }}
+{{ presets|json_script:"closet-presets-data" }}
+{{ custom_schema|json_script:"closet-custom-schema" }}
+<script src="{% static 'js/closet.js' %}?v=2"></script>
+{% endblock %}

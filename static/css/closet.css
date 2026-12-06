@@ -1,0 +1,848 @@
+.closet-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+}
+
+.closet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px;
+}
+
+.closet-cloud-icon {
+    width: 82px;
+    height: auto;
+    image-rendering: pixelated;
+    animation: floatCloud 3.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.closet-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 6px;
+    flex: 1;
+}
+
+.welcome-user-title {
+    font-family: 'Minecraft', monospace;
+    font-weight: normal;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--cream);
+    text-shadow: 2px 2px 0 var(--darkest-purple);
+}
+
+.user-display-name {
+    font-size: 1.3rem;
+}
+
+.closet-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-dark-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--cream);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-dark-pill:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--cream);
+}
+
+.btn-filter-icon {
+    padding: 6px 12px;
+}
+
+.filter-badge {
+    background-color: var(--warm-taupe);
+    color: var(--darkest-purple);
+    font-size: 0.68rem;
+    padding: 1px 5px;
+    border-radius: 8px;
+}
+
+.active-filter-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.btn-clear-mini {
+    background: var(--warm-taupe);
+    color: var(--darkest-purple);
+    border: none;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.closet-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+}
+
+.horizontal-cards-viewport {
+    flex: 1;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+}
+
+.horizontal-cards-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.cards-page {
+    min-width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px 20px;
+    padding: 2px 14px 6px 8px;
+}
+
+.category-card {
+    background-color: var(--cream);
+    border-radius: 22px;
+    padding: 10px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 8px 9px 0 var(--warm-taupe);
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    animation: cardPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    overflow: hidden;
+}
+
+.category-card:nth-child(1) { animation-delay: 0.04s; }
+.category-card:nth-child(2) { animation-delay: 0.09s; }
+.category-card:nth-child(3) { animation-delay: 0.14s; }
+.category-card:nth-child(4) { animation-delay: 0.19s; }
+
+.category-card:active {
+    transform: translate(4px, 5px);
+    box-shadow: 4px 4px 0 var(--warm-taupe);
+}
+
+@keyframes cardPopIn {
+    0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.mini-grid-3x3 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+    align-items: center;
+    justify-items: center;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.mini-item-tile {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: rgba(154, 140, 152, 0.25);
+    border-radius: 8px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+    animation: tileBounce 0.3s ease backwards;
+}
+
+.mini-item-tile:hover {
+    transform: scale(1.06);
+}
+
+.mini-item-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes tileBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(8px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.06) translateY(-1px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+.mini-heart-dot {
+    position: absolute;
+    top: 1px;
+    right: 3px;
+    font-size: 0.55rem;
+    color: var(--darkest-purple);
+}
+
+.empty-card-hint {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    color: var(--dusty-mauve);
+    font-size: 0.72rem;
+    opacity: 0.7;
+}
+
+.category-pill-label {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 5px 10px;
+    border-radius: 14px;
+    margin-top: 6px;
+}
+.cute-scrollbar-track {
+    width: 72%;
+    height: 10px;
+    margin: 0 auto 2px;
+    background-color: var(--darkest-purple);
+    border-radius: 10px;
+    padding: 2px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.cute-scrollbar-thumb {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 0%;
+    width: 45%;
+    background-color: var(--warm-taupe);
+    border-radius: 8px;
+    transition: left 0.12s ease, width 0.15s ease;
+}
+
+.zoomed-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.btn-mini-back {
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    border: none;
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.zoomed-cat-title {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    padding: 5px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+}
+
+.zoomed-count {
+    color: var(--cream);
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+.zoomed-card-frame {
+    flex: 1;
+    background-color: var(--cream);
+    border-radius: 22px;
+    box-shadow: 8px 9px 0 var(--warm-taupe);
+    padding: 10px;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+    margin: 0 6px 6px 0;
+}
+
+.zoomed-pages-viewport {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.zoomed-pages-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.zoomed-grid-3x5 {
+    min-width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 8px;
+    align-items: center;
+    justify-items: center;
+    overflow: hidden;
+}
+
+.zoomed-item-cell {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: rgba(154, 140, 152, 0.25);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+    animation: tileBounce 0.3s ease backwards;
+}
+
+.zoomed-item-cell:hover,
+.zoomed-item-cell:active {
+    transform: scale(1.05);
+    border-color: var(--darkest-purple);
+}
+
+.zoomed-item-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.empty-zoom-msg {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mid-purple);
+    font-size: 0.85rem;
+}
+
+.closet-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(22, 22, 38, 0.82);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.carousel-modal-card,
+.filter-drawer-card {
+    width: 100%;
+    max-width: 365px;
+    max-height: 76dvh;
+    overflow: hidden;
+    background-color: var(--mid-purple);
+    border: 4px solid var(--darkest-purple);
+    border-radius: 24px;
+    box-shadow: 0 10px 0 var(--darkest-purple);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: errorPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+
+
+.carousel-modal-top,
+.filter-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--cream);
+}
+
+.btn-modal-close {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: none;
+    border-radius: 12px;
+    padding: 5px 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.carousel-counter {
+    font-size: 0.85rem;
+}
+
+.btn-fav-heart {
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-fav-heart.is-fav {
+    color: #d9534f;
+}
+
+.item-carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.item-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.carousel-img-box {
+    width: 210px;
+    height: 210px;
+    background-color: var(--cream);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 20px;
+    box-shadow: 5px 6px 0 var(--warm-taupe);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.carousel-tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.carousel-tag-pill {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 10px;
+}
+.carousel-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.carousel-action-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-edit-item-tags {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.72rem;
+}
+
+.btn-delete-item {
+    background-color: transparent;
+    color: var(--warm-taupe);
+    border: 1px solid var(--warm-taupe);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.filter-scroll-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.btn-close-x {
+    background: var(--cream);
+    color: var(--darkest-purple);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.filter-drawer-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.btn-filter-reset,
+.btn-filter-apply {
+    height: 44px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.9rem;
+    border-radius: 22px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-filter-reset {
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+    padding: 0 18px;
+}
+
+.btn-filter-apply {
+    flex: 1;
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    padding: 0 18px;
+}
+
+.btn-manage-toggle {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.manage-helper-text {
+    color: var(--cream);
+    font-size: 0.76rem;
+    line-height: 1.3;
+}
+
+.in-app-action-box {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 14px;
+    box-shadow: 0 5px 0 var(--darkest-purple);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: errorPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.in-app-action-title {
+    font-size: 0.8rem;
+    color: var(--darkest-purple);
+}
+
+.in-app-rename-input {
+    width: 100%;
+    height: 36px;
+    background-color: #ffffff;
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 0 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.82rem;
+    outline: none;
+}
+
+.in-app-action-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.btn-inapp-cancel,
+.btn-inapp-confirm {
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.74rem;
+    cursor: pointer;
+}
+
+.btn-inapp-cancel {
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+}
+
+.btn-inapp-confirm {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+}
+
+.btn-inapp-confirm.is-danger {
+    background-color: #c93b3b;
+    color: var(--cream);
+}
+
+.manage-tags-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 6px 8px 0;
+}
+
+.manage-cat-card {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--darkest-purple);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.manage-cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.manage-cat-title {
+    color: var(--darkest-purple);
+    font-size: 0.88rem;
+}
+
+.manage-btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-tiny-rename {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    border: none;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.btn-tiny-danger {
+    background-color: #f8d7da;
+    color: #9e2a2b;
+    border: 1px solid #9e2a2b;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.manage-opts-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.manage-opt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffffff;
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 3px 8px;
+    font-size: 0.74rem;
+}
+
+.manage-opt-pill button {
+    background: transparent;
+    border: none;
+    color: var(--mid-purple);
+    cursor: pointer;
+    font-size: 0.82rem;
+    padding: 0 2px;
+}
+
+.btn-log-worn {
+    background-color: var(--warm-taupe);
+    color: var(--darkest-purple);
+    border: none;
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.worn-logged-pill {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+}
+
+.sorter-mock-card {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 18px;
+    box-shadow: 0 5px 0 var(--darkest-purple);
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.sorter-swipe-badge {
+    background-color: var(--mid-purple);
+    color: var(--cream);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+}
+
+.sorter-swipe-badge.is-donate {
+    background-color: #9e2a2b;
+}
+
+.sorter-swipe-badge.is-keep {
+    background-color: #2b6e44;
+}
+
+.sorter-item-caption {
+    font-size: 0.8rem;
+    color: var(--darkest-purple);
+}
+
+.sorter-controls-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-sorter-donate,
+.btn-sorter-keep {
+    height: 40px;
+    border: 2px solid var(--darkest-purple);
+    border-radius: 16px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-sorter-donate {
+    background-color: #f8d7da;
+    color: #9e2a2b;
+}
+
+.btn-sorter-keep {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+}

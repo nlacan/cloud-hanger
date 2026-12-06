@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}CloudHanger{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/CloudHangerIcon.png' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/closet.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'css/outfits.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}?v=2">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#22223B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="{% static 'images/CloudHangerIcon.png' %}">
+
+</head>
+<body>
+    <div class="mobile-shell">
+        <div class="cloud-border top-clouds compact-top" aria-hidden="true">
+            <svg class="cloud-track scroll-left" viewBox="0 0 780 95" preserveAspectRatio="none">
+                <path d="M0,0 L780,0 L780,62 Q715,95 650,62 Q585,95 520,62 Q455,95 390,62 Q325,95 260,62 Q195,95 130,62 Q65,95 0,62 Z" fill="#22223B"/>
+                <path d="M0,0 L780,0 L780,30 Q715,64 650,30 Q585,64 520,30 Q455,64 390,30 Q325,64 260,30 Q195,64 130,30 Q65,64 0,30 Z" fill="#F2E9E4"/>
+            </svg>
+        </div>
+
+        <div class="bg-sparkles" aria-hidden="true">
+            <span class="sparkle cross s1"></span>
+            <span class="sparkle cross s2"></span>
+            <span class="sparkle cross s3"></span>
+            <span class="sparkle cross s4"></span>
+            <span class="sparkle cross taupe s5"></span>
+            <span class="sparkle cross taupe s6"></span>
+            <span class="sparkle dot s9"></span>
+            <span class="sparkle dot s11"></span>
+            <span class="sparkle dot s14"></span>
+            <span class="sparkle dot s17"></span>
+        </div>
+
+        <main class="app-screen-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <nav class="arched-bottom-nav" aria-label="Main Navigation">
+            <svg class="arched-cloud-svg" viewBox="0 0 390 118" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,118 L390,118 L390,28 Q350,8 312,24 Q272,4 234,18 Q195,0 156,18 Q118,4 78,24 Q40,8 0,28 Z" fill="#22223B"/>
+                <path d="M0,118 L390,118 L390,52 Q350,32 312,48 Q272,28 234,42 Q195,22 156,42 Q118,28 78,48 Q40,32 0,52 Z" fill="#F2E9E4"/>
+            </svg>
+
+            <div class="nav-items-row">
+                <a href="{% url 'outfit_manager' %}" class="nav-tab nav-low {% if active_tab == 'outfits' %}is-active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 3l5 3-2 4-3-1v12H8V9l-3 1-2-4 5-3c1 2 7 2 8 0z"/>
+                    </svg>
+                    <span>Outfit<br>Manager</span>
+                </a>
+
+                <a href="{% url 'scrapbook' %}" class="nav-tab nav-mid {% if active_tab == 'scrapbook' %}is-active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 2h12a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm2 5v2h8V7H8zm0 4v2h8v-2H8z"/>
+                    </svg>
+                    <span>Scrap<br>Book</span>
+                </a>
+
+                <a href="{% url 'closet' %}" class="nav-tab nav-center {% if active_tab == 'closet' %}is-active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3L2 12h3v8h6v-5h2v5h6v-8h3L12 3z"/>
+                    </svg>
+                    <span>Closet<br>Home</span>
+                </a>
+
+                <a href="{% url 'profile' %}" class="nav-tab nav-mid {% if active_tab == 'profile' %}is-active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+
+                <button type="button" class="nav-tab nav-low nav-btn-reset" id="openMenuModalBtn">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 6h18v3H3V6zm0 5h18v3H3v-3zm0 5h18v3H3v-3z"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="menu-modal-backdrop" id="appMenuModal" style="display: none;">
+            <div class="menu-popup-card">
+                <div class="menu-popup-header">
+                    <h2>Menu</h2>
+                    <button type="button" class="btn-menu-close" id="closeMenuModalBtn">&times;</button>
+                </div>
+
+                <div class="menu-options-list">
+                    <button type="button" class="menu-option-btn" id="menuThemeBtn">
+                        <span>Change Theme</span>
+                        <span class="menu-badge-soon" id="themeStatusBadge">Default</span>
+                    </button>
+
+                    <a href="{% url 'logout' %}" class="menu-option-btn">
+                        <span>Log Out</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% block modals %}{% endblock %}
+
+    <script>
+        (function () {
+            const KEY = 'cloudhanger_anim_start';
+            let start = sessionStorage.getItem(KEY);
+            if (!start) {
+                start = Date.now();
+                sessionStorage.setItem(KEY, start);
+            }
+            const elapsedSec = (Date.now() - Number(start)) / 1000;
+            document.querySelectorAll('.cloud-track').forEach((el) => {
+                el.style.animationDelay = `-${elapsedSec % 18}s`;
+            });
+
+            const menuModal = document.getElementById('appMenuModal');
+            const openMenuBtn = document.getElementById('openMenuModalBtn');
+            const closeMenuBtn = document.getElementById('closeMenuModalBtn');
+            const themeBtn = document.getElementById('menuThemeBtn');
+            const themeBadge = document.getElementById('themeStatusBadge');
+
+            if (openMenuBtn && menuModal) {
+                openMenuBtn.addEventListener('click', () => {
+                    menuModal.style.display = 'flex';
+                });
+                closeMenuBtn.addEventListener('click', () => {
+                    menuModal.style.display = 'none';
+                });
+                menuModal.addEventListener('click', (e) => {
+                    if (e.target === menuModal) menuModal.style.display = 'none';
+                });
+            }
+
+            if (themeBtn && themeBadge) {
+                themeBtn.addEventListener('click', () => {
+                    themeBadge.textContent = 'Coming Soon!';
+                    setTimeout(() => {
+                        themeBadge.textContent = 'Default';
+                    }, 1500);
+                });
+            }
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+
+        })();
+    </script>
+</body>
+</html>

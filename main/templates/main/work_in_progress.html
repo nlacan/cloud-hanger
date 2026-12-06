@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ page_name }} | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="welcome-container">
+    <div class="brand-header">
+        <img src="{% static 'images/CloudHangerIcon.png' %}" alt="CloudHanger" class="pixel-logo" style="width: 140px;">
+        <h1 class="screen-title">Work in progress</h1>
+        <p class="screen-subtitle" style="margin-top: 8px;">{{ page_name }} is coming soon!</p>
+    </div>
+
+    <a href="{% url 'closet' %}" class="btn-cream shadow-purple" style="padding: 12px 28px;">
+        &larr; Back to Closet
+    </a>
+</div>
+{% endblock %}

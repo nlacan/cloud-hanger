@@ -1,0 +1,48 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Register | CloudHanger{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h1 class="screen-title">Register</h1>
+
+    <div id="ajax-error-slot">
+        {% if messages %}
+            <div class="error-box">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="auth-form ajax-auth-form" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="username" class="pill-label">Username</label>
+            <input type="text" id="username" name="username" class="pill-input" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email" class="pill-label">Email</label>
+            <input type="email" id="email" name="email" class="pill-input" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="pill-label">Password</label>
+            <input type="password" id="password" name="password" class="pill-input" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password" class="pill-label">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="pill-input" required>
+        </div>
+
+        <div class="auth-actions">
+            <a href="{% url 'home' %}" class="btn-back shadow-purple" aria-label="Back">&larr;</a>
+            <button type="submit" class="btn-cream shadow-taupe btn-submit">Create Account</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

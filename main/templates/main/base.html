@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}CloudHanger{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/CloudHangerIcon.png' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=5">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#22223B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="{% static 'images/CloudHangerIcon.png' %}">
+
+</head>
+<body>
+    <div class="mobile-shell">
+        <div class="cloud-border top-clouds" aria-hidden="true">
+            <svg class="cloud-track scroll-left" viewBox="0 0 780 130" preserveAspectRatio="none">
+                <path d="M0,0 L780,0 L780,82 Q715,130 650,82 Q585,130 520,82 Q455,130 390,82 Q325,130 260,82 Q195,130 130,82 Q65,130 0,82 Z" fill="#22223B"/>
+                <path d="M0,0 L780,0 L780,44 Q715,92 650,44 Q585,92 520,44 Q455,92 390,44 Q325,92 260,44 Q195,92 130,44 Q65,92 0,44 Z" fill="#F2E9E4"/>
+            </svg>
+        </div>
+
+        <div class="bg-sparkles" aria-hidden="true">
+            <span class="sparkle cross s1"></span>
+            <span class="sparkle cross s2"></span>
+            <span class="sparkle cross s3"></span>
+            <span class="sparkle cross s4"></span>
+            <span class="sparkle cross taupe s5"></span>
+            <span class="sparkle cross taupe s6"></span>
+            <span class="sparkle cross taupe s7"></span>
+            <span class="sparkle cross taupe s8"></span>
+            <span class="sparkle dot s9"></span>
+            <span class="sparkle dot s10"></span>
+            <span class="sparkle dot s11"></span>
+            <span class="sparkle dot s12"></span>
+            <span class="sparkle dot s13"></span>
+            <span class="sparkle dot s14"></span>
+            <span class="sparkle dot s15"></span>
+            <span class="sparkle dot s16"></span>
+            <span class="sparkle dot s17"></span>
+            <span class="sparkle dot s18"></span>
+        </div>
+
+        <main class="screen-content {% if messages %}has-errors{% endif %}">
+            {% block content %}{% endblock %}
+        </main>
+
+        <div class="cloud-border bottom-clouds" aria-hidden="true">
+            <svg class="cloud-track scroll-right" viewBox="0 0 780 130" preserveAspectRatio="none">
+                <path d="M0,130 L780,130 L780,48 Q715,0 650,48 Q585,0 520,48 Q455,0 390,48 Q325,0 260,48 Q195,0 130,48 Q65,0 0,48 Z" fill="#22223B"/>
+                <path d="M0,130 L780,130 L780,86 Q715,38 650,86 Q585,38 520,86 Q455,38 390,86 Q325,38 260,86 Q195,38 130,86 Q65,38 0,86 Z" fill="#F2E9E4"/>
+            </svg>
+        </div>
+    </div>
+
+    {% block modals %}{% endblock %}
+
+    <script>
+        (function () {
+            const KEY = 'cloudhanger_anim_start';
+            let start = sessionStorage.getItem(KEY);
+            if (!start) {
+                start = Date.now();
+                sessionStorage.setItem(KEY, start);
+            }
+            const elapsedSec = (Date.now() - Number(start)) / 1000;
+            const offset = -(elapsedSec % 18);
+            document.querySelectorAll('.cloud-track').forEach((el) => {
+                el.style.animationDelay = `${offset}s`;
+            });
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+        })();
+    </script>
+</body>
+</html>

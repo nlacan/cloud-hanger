@@ -1,0 +1,332 @@
+@font-face {
+    font-family: 'Minecraft';
+    src: url('../fonts/minecraft.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --darkest-purple: #22223B;
+    --mid-purple: #4A4E69;
+    --dusty-mauve: #9A8C98;
+    --warm-taupe: #C9ADA7;
+    --cream: #F2E9E4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #161626;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    font-family: 'Minecraft', monospace;
+}
+
+.mobile-shell {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    max-height: 932px;
+    background-color: var(--mid-purple);
+    background-image: 
+        radial-gradient(rgba(34, 34, 59, 0.28) 1.5px, transparent 1.5px),
+        radial-gradient(circle at center, transparent 45%, rgba(34, 34, 59, 0.35) 100%);
+    background-size: 24px 24px, 100% 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.cloud-border {
+    width: 100%;
+    height: 120px;
+    flex-shrink: 0;
+    overflow: hidden;
+    line-height: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.compact-top {
+    height: 86px;
+}
+
+.cloud-track {
+    width: 200%;
+    height: 100%;
+    display: block;
+    will-change: transform;
+}
+
+.scroll-left { animation: driftLeft 18s linear infinite; }
+.scroll-right { animation: driftRight 18s linear infinite; }
+
+@keyframes driftLeft {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes driftRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+
+.screen-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 32px;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+    animation: riseFromClouds 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.app-screen-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 18px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.screen-content.has-errors {
+    animation: none;
+    transform: translateY(0);
+}
+
+.screen-content.is-dropping {
+    animation: dropBehindClouds 0.44s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes dropBehindClouds {
+    0% { transform: translateY(0); }
+    25% { transform: translateY(-20px); }
+    100% { transform: translateY(460px); }
+}
+
+@keyframes riseFromClouds {
+    0% { transform: translateY(460px); }
+    75% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.screen-title {
+    font-family: 'Minecraft', monospace;
+    font-weight: normal;
+    font-size: 2rem;
+    color: var(--cream);
+    text-shadow: 3px 3px 0px var(--darkest-purple);
+}
+
+.text-center { text-align: center; }
+
+.pill-label {
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    font-size: 0.85rem;
+    padding: 5px 14px;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--darkest-purple);
+}
+
+.mini-pill-label {
+    align-self: flex-start;
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 0 var(--darkest-purple);
+}
+
+.pill-input {
+    width: 100%;
+    height: 42px;
+    background-color: var(--dusty-mauve);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 12px;
+    padding: 0 14px;
+    color: var(--cream);
+    font-family: 'Minecraft', monospace;
+    font-size: 1rem;
+    outline: none;
+}
+
+.pill-input:focus { border-color: var(--cream); }
+.pill-input::placeholder { color: var(--cream); opacity: 0.55; }
+
+.btn-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 48px;
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    text-decoration: none;
+    font-size: 1.3rem;
+    border-radius: 24px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    flex-shrink: 0;
+}
+
+.btn-cream {
+    display: block;
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding: 15px 24px;
+    border-radius: 26px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-align: center;
+}
+
+.btn-small-pill {
+    background-color: var(--cream);
+    color: var(--mid-purple);
+    border: none;
+    cursor: pointer;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.85rem;
+    padding: 9px 18px;
+    border-radius: 20px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-submit {
+    flex: 1;
+    height: 48px;
+    padding: 0 20px;
+    font-size: 1rem;
+}
+
+.shadow-taupe { box-shadow: 0 9px 0 var(--warm-taupe); }
+.shadow-purple { box-shadow: 0 9px 0 var(--darkest-purple); }
+
+.shadow-taupe:active {
+    transform: translateY(6px);
+    box-shadow: 0 3px 0 var(--warm-taupe);
+}
+
+.shadow-purple:active {
+    transform: translateY(6px);
+    box-shadow: 0 3px 0 var(--darkest-purple);
+}
+
+.error-box {
+    background-color: var(--warm-taupe);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 0 var(--darkest-purple);
+    animation: errorPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes errorPop {
+    0% { opacity: 0; transform: scale(0.85) translateY(-6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag-chip {
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.tag-chip.is-selected {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    box-shadow: 0 2px 0 var(--darkest-purple);
+}
+
+.bg-sparkles {
+    position: absolute;
+    inset: 105px 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sparkle {
+    position: absolute;
+    animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.sparkle.cross {
+    width: 4px;
+    height: 4px;
+    background-color: var(--dusty-mauve);
+    box-shadow: 0 -4px 0 var(--dusty-mauve), 0 4px 0 var(--dusty-mauve), -4px 0 0 var(--dusty-mauve), 4px 0 0 var(--dusty-mauve);
+}
+
+.sparkle.cross.taupe {
+    background-color: var(--warm-taupe);
+    box-shadow: 0 -4px 0 var(--warm-taupe), 0 4px 0 var(--warm-taupe), -4px 0 0 var(--warm-taupe), 4px 0 0 var(--warm-taupe);
+}
+
+.sparkle.dot {
+    width: 3px;
+    height: 3px;
+    background-color: var(--cream);
+}
+
+.s1 { top: 5%; left: 12%; animation-delay: 0s; }
+.s2 { top: 12%; right: 14%; animation-delay: 1.1s; }
+.s3 { top: 34%; left: 8%; animation-delay: 2.3s; }
+.s4 { top: 42%; right: 9%; animation-delay: 0.6s; }
+.s5 { bottom: 32%; left: 10%; animation-delay: 1.7s; }
+.s6 { bottom: 24%; right: 12%; animation-delay: 2.8s; }
+.s7 { bottom: 8%; left: 18%; animation-delay: 0.9s; }
+.s8 { bottom: 6%; right: 20%; animation-delay: 2.0s; }
+.s9  { top: 4%; left: 48%; animation-delay: 0.4s; }
+.s10 { top: 9%; left: 28%; animation-delay: 1.9s; }
+.s11 { top: 16%; right: 32%; animation-delay: 2.5s; }
+.s12 { top: 25%; left: 16%; animation-delay: 1.3s; }
+.s13 { top: 28%; right: 18%; animation-delay: 0.2s; }
+.s14 { top: 54%; left: 7%; animation-delay: 2.1s; }
+.s15 { top: 60%; right: 8%; animation-delay: 1.5s; }
+.s16 { bottom: 16%; left: 26%; animation-delay: 0.8s; }
+.s17 { bottom: 14%; right: 30%; animation-delay: 2.7s; }
+.s18 { bottom: 4%; left: 52%; animation-delay: 1.4s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.85); }
+    50% { opacity: 0.65; transform: scale(1.15); }
+}
+
+@keyframes floatCloud {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}

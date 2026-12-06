@@ -1,0 +1,25 @@
+{
+  "name": "CloudHanger",
+  "short_name": "CloudHanger",
+  "description": "Your cozy digital wardrobe and outfit planner.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#22223B",
+  "theme_color": "#22223B",
+  "icons": [
+    {
+      "src": "/static/images/CloudHangerIcon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/CloudHangerIcon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+.outfit-manager-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 10px;
+    padding-bottom: 10px;
+}
+
+.outfit-subnav-wrap {
+    position: relative;
+    padding: 4px 2px 0;
+    flex-shrink: 0;
+}
+
+.subnav-cloud-left,
+.subnav-cloud-right {
+    position: absolute;
+    width: 40px;
+    height: auto;
+    image-rendering: pixelated;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.subnav-cloud-left {
+    top: -10px;
+    left: -4px;
+}
+
+.subnav-cloud-right {
+    bottom: -6px;
+    right: -6px;
+}
+
+.outfit-subnav-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    background-color: var(--cream);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--darkest-purple);
+    padding: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.subnav-tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--mid-purple);
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    padding: 5px 4px;
+    cursor: pointer;
+    border-radius: 16px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.subnav-tab-btn.is-active {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+}
+
+.outfit-subview {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-height: 0;
+}
+
+.builder-workspace-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.builder-canvas-stage {
+    width: 236px;
+    height: 236px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    background-color: var(--cream);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 20px;
+    box-shadow: 5px 6px 0 var(--warm-taupe);
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.canvas-empty-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--mid-purple);
+    font-size: 0.74rem;
+    padding: 16px;
+    pointer-events: none;
+}
+
+.canvas-placed-item {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    border: 2px dashed transparent;
+    border-radius: 12px;
+    padding: 3px;
+    transition: border-color 0.12s ease;
+}
+
+.canvas-placed-item:active {
+    cursor: grabbing;
+}
+
+.canvas-placed-item.is-selected {
+    border-color: var(--darkest-purple);
+    background-color: rgba(154, 140, 152, 0.22);
+    z-index: 10;
+}
+
+.canvas-placed-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.selected-layers-panel {
+    width: 74px;
+    height: 236px;
+    background-color: rgba(34, 34, 59, 0.55);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 18px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.layers-panel-label {
+    color: var(--cream);
+    font-size: 0.62rem;
+    text-align: center;
+}
+
+.selected-layers-list {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+}
+
+.layer-thumb-card {
+    width: 50px;
+    height: 50px;
+    background-color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 12px;
+    padding: 4px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.layer-thumb-card.is-selected {
+    border-color: var(--warm-taupe);
+    box-shadow: 0 0 0 2px var(--cream);
+}
+
+.layer-thumb-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.btn-remove-layer {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    border: 1px solid var(--cream);
+    font-size: 0.65rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.builder-tray-box {
+    background-color: rgba(34, 34, 59, 0.48);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 18px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.builder-cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+}
+
+.builder-cat-btn {
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 4px 2px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.65rem;
+    cursor: pointer;
+}
+
+.builder-cat-btn.is-active {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+}
+
+.builder-items-shelf {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px;
+    scrollbar-width: none;
+    min-height: 68px;
+    align-items: center;
+}
+
+.builder-items-shelf::-webkit-scrollbar {
+    display: none;
+}
+
+.shelf-clothing-card {
+    width: 66px;
+    height: 66px;
+    background-color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 14px;
+    padding: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: transform 0.12s ease;
+}
+
+.shelf-clothing-card:active {
+    transform: scale(0.93);
+}
+
+.shelf-clothing-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.builder-bottom-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 0 4px 6px;
+}
+
+.btn-builder-randomize {
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 18px;
+    padding: 8px 16px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--darkest-purple);
+}
+
+.btn-builder-save {
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 18px;
+    padding: 8px 20px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--warm-taupe);
+}
+
+.flying-outfit-clone {
+    position: fixed;
+    z-index: 10000;
+    background-color: var(--cream);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 18px;
+    pointer-events: none;
+    transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calendar-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+}
+
+.btn-week-nav {
+    background: var(--cream);
+    color: var(--darkest-purple);
+    border: none;
+    border-radius: 10px;
+    padding: 2px 9px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.weekly-grid-board {
+    flex: 1;
+    background-color: var(--cream);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 18px;
+    box-shadow: 5px 6px 0 var(--warm-taupe);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    overflow: hidden;
+    min-height: 0;
+}
+
+.week-day-column {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(34, 34, 59, 0.22);
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+    min-width: 0;
+}
+
+.week-day-column:last-child {
+    border-right: none;
+}
+
+.week-day-column:hover {
+    background-color: rgba(201, 173, 167, 0.25);
+}
+
+.week-day-head {
+    background-color: var(--warm-taupe);
+    color: var(--darkest-purple);
+    text-align: center;
+    padding: 5px 2px;
+    font-size: 0.74rem;
+    border-bottom: 2px solid var(--darkest-purple);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.week-day-date {
+    font-size: 0.6rem;
+    opacity: 0.8;
+}
+
+.week-day-slot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 2px;
+    overflow: hidden;
+}
+
+.day-outfit-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+}
+
+.day-outfit-stack img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.day-outfit-title {
+    font-size: 0.56rem;
+    color: var(--darkest-purple);
+    text-align: center;
+    word-break: break-word;
+    line-height: 1.1;
+}
+
+.day-empty-plus {
+    color: var(--dusty-mauve);
+    font-size: 0.9rem;
+    opacity: 0.55;
+}
+
+.btn-calendar-add-outfit {
+    align-self: center;
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 20px;
+    padding: 8px 22px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.82rem;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--warm-taupe);
+}
+
+.saved-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.saved-count-label {
+    color: var(--cream);
+    font-size: 0.82rem;
+    text-shadow: 2px 2px 0 var(--darkest-purple);
+}
+
+.saved-outfit-card {
+    background-color: var(--warm-taupe);
+    border: 3px solid var(--darkest-purple);
+    border-radius: 22px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    box-shadow: 6px 7px 0 var(--darkest-purple);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease;
+    animation: cardPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    overflow: hidden;
+}
+
+.saved-outfit-card:active {
+    transform: translate(3px, 4px);
+}
+
+.saved-star-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 1rem;
+    color: var(--mid-purple);
+    z-index: 5;
+    text-shadow: 0 1px 0 #ffffff;
+}
+
+.saved-star-badge.is-fav {
+    color: #e6a800;
+}
+
+.saved-mini-canvas {
+    flex: 1;
+    width: 100%;
+    background-color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.saved-mini-canvas img {
+    position: absolute;
+    width: 37%;
+    height: 37%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.saved-outfit-pill {
+    background-color: var(--darkest-purple);
+    color: var(--cream);
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 5px 8px;
+    border-radius: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.edit-modal-title {
+    font-family: 'Minecraft', monospace;
+    font-weight: normal;
+    font-size: 1.15rem;
+    color: var(--cream);
+    text-shadow: 2px 2px 0 var(--darkest-purple);
+}
+
+.manage-helper-text,
+.empty-tags-centered {
+    color: var(--cream);
+    font-size: 0.78rem;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.tag-popup-error {
+    background-color: var(--warm-taupe);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.tag-popup-input {
+    width: 100%;
+    height: 38px;
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 12px;
+    padding: 0 12px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.84rem;
+    outline: none;
+}
+
+.tag-popup-input::placeholder {
+    color: var(--mid-purple);
+    opacity: 0.75;
+}
+
+.pill-select {
+    width: 100%;
+    height: 36px;
+    background-color: var(--dusty-mauve);
+    color: var(--cream);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 10px;
+    padding: 0 10px;
+    font-family: 'Minecraft', monospace;
+    font-size: 0.82rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.picker-outfit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.picker-outfit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--cream);
+    color: var(--darkest-purple);
+    border: 2px solid var(--darkest-purple);
+    border-radius: 14px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.picker-outfit-row span {
+    color: var(--darkest-purple);
+    font-size: 0.82rem;
+}
+
+.picker-outfit-thumbs {
+    display: flex;
+    gap: 4px;
+}
+
+.picker-outfit-thumbs img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
