@@ -38,45 +38,41 @@
 cloud_hanger/
 ├── manage.py
 ├── db.sqlite3
-├── media/                          # User avatars and background-removed clothing cutouts
 ├── main/
-│   ├── models.py                   # UserProfile, ClothingItem, Outfit, WeeklyPlan
-│   ├── views.py                    # Auth, onboarding, AI bg removal, CRUD & JSON APIs
-│   ├── urls.py                     # Page routes, REST endpoints, and /sw.js
+│   ├── models.py                   
+│   ├── views.py                    
+│   ├── urls.py                    
 │   └── templates/
-│       ├── sw.js                   # Service worker served at root scope
 │       └── main/
-│           ├── base.html           # Auth & onboarding layout shell
-│           ├── app_base.html       # Main app shell with arched bottom nav & Menu modal
-│           ├── landing.html        # Welcome screen
-│           ├── login.html          # Login form
-│           ├── register.html       # Registration form
+│           ├── add_item.html
+│           ├── app_base.html
+│           ├── base.html
+│           ├── closet.html
+│           ├── edit_item_tags.html
+│           ├── home.html
+│           ├── login.html
 │           ├── onboarding_step1.html
 │           ├── onboarding_step2.html
 │           ├── onboarding_step3.html
-│           ├── closet.html         # 2x2 closet, 3x5 zoom, carousel, filter & Donations modal
-│           ├── add_item.html       # New clothing upload & background removal
-│           ├── tag_item.html       # Tagging screen for newly added items
-│           ├── edit_item_tags.html # Tag editor for existing closet items
-│           ├── outfit_manager.html # 3-tab Builder, Weekly Calendar & Saved Outfits
-│           ├── profile.html        # Profile banner & Wardrobe Stats analytics modal
-│           └── scrapbook.html      # Scrap Book placeholder screen
+│           ├── outfit_manager.html
+│           ├── profile.html
+│           ├── register.html
+│           ├── tag_item.html
+│           └── work_in_progress.html
 └── static/
-    ├── manifest.json               # PWA manifest
-    ├── sw.js                       # Service worker asset
+    ├── manifest.json            
+    ├── sw.js                      
     ├── css/
-    │   ├── base.css                # Color palette variables, fonts & cloud animations
-    │   ├── auth.css                # Onboarding, avatar cropper & custom tag modal styles
-    │   ├── nav.css                 # Arched bottom navbar & Menu popup styles
-    │   ├── closet.css              # Closet cards, tile animations, carousel & drawers
-    │   ├── outfits.css             # Builder canvas, layers list, calendar & saved cards
-    │   └── profile.css             # Profile cards & mock analytics charts
-    ├── js/
-    │   ├── closet.js               # Filtering, carousel, global tag manager & modals
-    │   ├── tag_picker.js           # Custom tag dropdowns & inline option editor
-    │   └── outfit_manager.js       # Canvas drag/drop, randomizer, save animation & planner
-    └── images/
-        └── CloudHangerIcon.png
+    │    ├── auth.css               
+    │    ├── base.css                
+    │    ├── closet.css                 
+    │    ├── nav.css              
+    │    ├── outfits.css             
+    │    └── profile.css            
+    └── js/
+         ├── closet.js              
+         ├── tag_picker.js           
+         └── outfit_manager.js       
 ```
 
 ---
