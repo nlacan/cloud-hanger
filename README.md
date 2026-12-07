@@ -32,6 +32,11 @@
 
 ---
 
+## Video Demo
+[Link to Video Demo](https://drive.google.com/file/d/1aRlrL7w-vb1_GSkqTtB8MKrHRZ48dHgV/view?usp=drive_link)
+
+---
+
 ## Project Structure
 
 ```text
